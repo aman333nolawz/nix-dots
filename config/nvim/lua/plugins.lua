@@ -48,7 +48,6 @@ require("lazy").setup({
   {
     "nvim-treesitter/nvim-treesitter-textobjects",
     branch = "main",
-    after = "nvim-treesitter",
     dependencies = "nvim-treesitter/nvim-treesitter",
     config = function()
       require("config.nvim-treesitter-textobjects")
@@ -516,7 +515,7 @@ require("lazy").setup({
               end,
             })
             vim.g.platformioRootDir = vim.fn.getcwd()
-            require("lazy").restore({ plguins = { "nvim-platformio.lua" }, show = false })
+            require("lazy").restore({ plugins = { "nvim-platformio.lua" }, show = false })
           end,
           {}
         )
@@ -555,9 +554,27 @@ require("lazy").setup({
 
   -- Completions
   {
+    "iurimateus/luasnip-latex-snippets.nvim",
+    dependencies = { "L3MON4D3/LuaSnip", "lervag/vimtex" },
+    ft = { "tex", "plaintex" },
+    config = function()
+      require("luasnip-latex-snippets").setup({
+        use_treesitter = false,
+      })
+      require("luasnip").config.setup({ enable_autosnippets = true })
+    end,
+  },
+  {
     "saghen/blink.cmp",
     dependencies = {
-      "rafamadriz/friendly-snippets",
+      {
+        "L3MON4D3/LuaSnip",
+        version = "v2.*",
+        dependencies = { "rafamadriz/friendly-snippets" },
+        config = function()
+          require("luasnip.loaders.from_vscode").lazy_load()
+        end,
+      },
       -- "Kaiser-Yang/blink-cmp-avante",
       "fang2hou/blink-copilot",
       -- 'Exafunction/windsurf.nvim',
@@ -570,6 +587,9 @@ require("lazy").setup({
       },
       completion = {
         documentation = { auto_show = false },
+      },
+      snippets = {
+        preset = 'luasnip',
       },
       signature = { enabled = true },
       sources = {
@@ -743,8 +763,8 @@ require("lazy").setup({
     "lervag/vimtex",
     lazy = false,
     init = function()
-      -- vim.g.vimtex_view_method = "zathura"
       vim.g.vimtex_view_general_viewer = "sioyek"
+      vim.g.tex_conceal = "abdmg"
     end,
   },
   {
@@ -763,7 +783,7 @@ require("lazy").setup({
     dependencies = 'MunifTanjim/nui.nvim',
     config = function()
       require('competitest').setup({
-        template_file = { cpp = "~/Coding/codeforces/templates/template.cpp" },
+        template_file = { cpp = "~/Coding/cp/codeforces/templates/template.cpp" },
       })
     end,
   },

@@ -7,6 +7,7 @@ opt.laststatus = 3
 opt.nu = true
 opt.relativenumber = true
 opt.scrolloff = 10
+opt.conceallevel = 2
 
 -- Indenting
 opt.expandtab = true

@@ -46,6 +46,14 @@
           allowUnfree = true;
         };
       };
+
+      # Shared Home Manager modules so both `nh os` and `nh home` stay identical
+      sharedHomeModules = [
+        ./home.nix
+        inputs.spicetify-nix.homeManagerModules.default
+        inputs.sops-nix.homeManagerModule
+        inputs.nyaa.homeManagerModule
+      ];
 		in {
       packages.x86_64-linux.ida-env =
       pkgs.buildFHSEnv {
@@ -197,12 +205,7 @@
 
         {
           home-manager.users.nolawz = {
-            imports = [
-              ./home.nix
-              inputs.spicetify-nix.homeManagerModules.default
-              inputs.sops-nix.homeManagerModule
-              inputs.nyaa.homeManagerModule
-            ];
+            imports = sharedHomeModules;
           };
 
           home-manager.extraSpecialArgs = {
@@ -235,18 +238,12 @@
 
 		};
 
-		# homeConfigurations = {
-		# 	nolawz = home-manager.lib.homeManagerConfiguration {
-		# 		inherit pkgs;
-		# 		extraSpecialArgs = { inherit inputs; };
-		# 		modules = [
-		#         inputs.spicetify-nix.homeManagerModules.default
-		#         ./home.nix
-		#         inputs.sops-nix.homeManagerModule
-		#         inputs.nyaa.homeManagerModule
-		#       ];
-		# 	};
-		# };
+		homeConfigurations = {
+			"nolawz@nolawz-pc" = home-manager.lib.homeManagerConfiguration {
+				inherit pkgs;
+				extraSpecialArgs = { inherit inputs; };
+				modules = sharedHomeModules;
+			};
+		};
 	};
 }
-

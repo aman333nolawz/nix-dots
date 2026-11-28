@@ -98,3 +98,23 @@ keymap("n", "<S-F6>", "<cmd>CompilerToggleResults<cr>", { noremap = true, silent
 -- Folding
 keymap("n", "zR", require("ufo").openAllFolds)
 keymap("n", "zM", require("ufo").closeAllFolds)
+
+-- Inkscape Figures (VimTeX)
+keymap("i", "<C-f>", function()
+  if not vim.b.vimtex then
+    return
+  end
+  vim.cmd("stopinsert")
+  local title = vim.fn.shellescape(vim.api.nvim_get_current_line())
+  local dir = vim.fn.shellescape(vim.b.vimtex.root .. "/figures/")
+  vim.cmd("silent .!inkscape-figures create " .. title .. " " .. dir)
+  vim.cmd("write")
+end, { desc = "Create Inkscape figure" })
+
+keymap("n", "<C-f>", function()
+  if not vim.b.vimtex then
+    return
+  end
+  local dir = vim.fn.shellescape(vim.b.vimtex.root .. "/figures/")
+  vim.fn.jobstart({ "inkscape-figures", "edit", vim.b.vimtex.root .. "/figures/" }, { detach = true })
+end, { desc = "Edit Inkscape figure" })

@@ -62,9 +62,10 @@
     keepassxc
     jq
     nasm
-    texliveMedium
+    texliveFull
     libreoffice
     telegram-desktop
+    inkscape
     nh
     # genymotion
     ani-cli
