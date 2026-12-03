@@ -63,6 +63,7 @@
     jq
     nasm
     texliveFull
+    pdf2svg
     libreoffice
     telegram-desktop
     inkscape
@@ -99,6 +100,7 @@
     bun
     gcc
     gnumake
+    jdt-language-server
     libcap
     go
     typst
@@ -107,6 +109,7 @@
     # pwninit
     patchelf
     (python3.withPackages (python-pkgs: with python-pkgs; [
+      evdev
       ropper
       requests
       numpy

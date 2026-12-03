@@ -35,6 +35,11 @@ in
     };
   };
 
+  boot.kernelModules = [ "uinput" ];
+  services.udev.extraRules = ''
+    KERNEL=="uinput", GROUP="input", MODE="0660", OPTIONS+="static_node=uinput"
+  '';
+
   networking.hostName = "nolawz-pc"; 
   networking.networkmanager.enable = true;
   networking.networkmanager.wifi.powersave = false;
@@ -105,7 +110,7 @@ in
   users.users."nolawz" = {
     isNormalUser = true;
     description = "Nolawz";
-    extraGroups = [ "networkmanager" "wheel" "docker" "video" "libvirtd" ];
+    extraGroups = [ "networkmanager" "wheel" "docker" "video" "libvirtd" "input" ];
     packages = with pkgs; [];
   };
 
