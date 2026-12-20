@@ -69,7 +69,11 @@
     inkscape
     nh
     # genymotion
+    virtualbox
     ani-cli
+    font-smc-rachana
+    font-smc-raghumalayalamsans
+    calibre
 
     nerd-fonts.caskaydia-cove
     nerd-fonts.jetbrains-mono
